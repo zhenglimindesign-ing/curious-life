@@ -2,6 +2,8 @@
 
 **AI for a curious life** · By [Limin Zheng](https://github.com/zhenglimindesign-ing) · 0.1.0 · Preview
 
+**Curious Life** · [Curious Career](https://github.com/zhenglimindesign-ing/curious-career) · [Get the Life plugin](dist/curious-life.zip) · [Setup](SETUP.md)
+
 ## What happens to a good conversation after you close the chat?
 
 A short letter about today. A different view of the week. A phrase you might actually use tomorrow. Start with a conversation you have already had, or follow a question somewhere new.
@@ -15,6 +17,20 @@ A short letter about today. A different view of the week. A phrase you might act
 > You said you never read a page today. There was one you watched for a quarter of an hour, though. The part I would keep is that the rain stopped, and you stayed.
 
 *Fictional example. [Try one evening letter](routines/evening-letter.md) or [look back at a week](routines/long-view.md).*
+
+## Try it in an empty chat
+
+Copy this fictional example as one message. No history, account connection or installation needed.
+
+```text
+Today I went into a library to escape the rain. I watched someone mend a page for fifteen minutes. I stayed after the rain stopped. I might go back on Friday.
+
+Write me a very short evening letter in my language, using only this note. Choose one detail I might have missed. Keep Friday open. Leave out advice and questions. Do this once, without saving a record or scheduling anything.
+```
+
+To try it on your own day, replace the first paragraph with one ordinary moment. In a chat you already use, the [short request](routines/evening-letter.md) can work with the conversation itself.
+
+Keep the letter if that is all you want. If the repair caught your attention, [Open Door](routines/open-door.md) can find a way to see how paper is mended. If you have notes from several days, [Long View](routines/long-view.md) can look for something that changed. Each method works on its own. Check [source access](SETUP.md) before setting up a repeat.
 
 ## Start with one method
 
