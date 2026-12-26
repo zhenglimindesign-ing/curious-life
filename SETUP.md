@@ -16,10 +16,12 @@ The [combined ZIP](dist/curious-life.zip) contains a portable `plugin.json` at t
 
 ```sh
 codex plugin marketplace add .
-codex plugin list --available --marketplace curious-life-collection
+codex plugin list --available --marketplace curious-life-collection --json
 codex plugin add curious-life@curious-life-collection
-codex plugin list --marketplace curious-life-collection
+codex plugin list --marketplace curious-life-collection --json
 ```
+
+These commands were checked with Codex CLI 0.172.0-alpha.2. The first list shows what is available. After installation, look for `"installed": true` and `"enabled": true` in the second list.
 
 Start a fresh conversation and explicitly choose the skill you want. Try this request with Evening Letter.
 
