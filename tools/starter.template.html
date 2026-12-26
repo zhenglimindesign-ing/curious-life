@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>@@TITLE@@ · Start here</title>
+<style>
+:root{--ink:#1c2a25;--accent:@@ACCENT@@;--wash:@@WASH@@;--bg:#faf8f1;--rule:#deded3;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:clamp(18px,4vw,46px)}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;border-bottom:1px solid var(--rule);padding-bottom:16px;gap:14px}header b{font:italic 20px Georgia,serif}small,.eyebrow{letter-spacing:.1em;text-transform:uppercase;font-size:11px;font-weight:650;color:var(--accent)}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;margin:0}h1{font-size:clamp(36px,6vw,58px);line-height:1.15;letter-spacing:-.035em}h2{font-size:clamp(25px,4vw,35px);line-height:1.15;margin-top:8px}
+p{margin:10px 0 0}.lead{color:#505954;margin-bottom:27px}main{display:grid;grid-template-columns:minmax(190px,29%) 1fr;gap:clamp(20px,4vw,46px)}label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}select,input,textarea,button{font:inherit;color:var(--ink);border:1px solid #b2bbb5;border-radius:8px;background:white}select,input,textarea{display:block;width:100%;padding:11px;min-width:0}button{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}nav button{border:0;background:none;display:block;width:100%;text-align:left;font-size:15px;margin:3px 0}nav button[aria-pressed=true]{background:var(--wash);color:var(--accent)}nav span{font-size:11px;letter-spacing:.03em;margin-right:10px}#nav{margin-top:12px}#pick{display:none}#reader{min-width:0}blockquote{padding:16px 19px;font-size:19px;line-height:1.48;background:#fffdf7;border-left:3px solid var(--accent);margin:20px 0 9px}blockquote div{margin-bottom:6px}.mode{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}.mode button[aria-pressed=true],#copy{background:var(--accent);border-color:var(--accent);color:white}.muted,footer{font-size:14px;color:#59625e}#fields{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}#fields>div{min-width:0}#fields .wide{grid-column:1/-1}#prompt{resize:vertical;background:white;min-height:148px;font-size:15px;line-height:1.5}#copy{margin-top:12px;min-width:152px}#status{margin:10px 0 0 7px;font-size:14px;display:inline-block}footer{border-top:1px solid var(--rule);padding-top:16px;margin-top:32px}button:hover{filter:brightness(.96)}[hidden]{display:none!important}
+@media(max-width:680px){main{display:block}nav{margin-bottom:26px}#nav{display:none}#pick{display:block;margin-top:8px}#fields{display:block}.mode button{padding:9px 10px;font-size:13px}header{margin-bottom:21px}header b{font-size:17px}#copy{width:100%}}
+</style></head><body>
+<header><b>AI for a curious life</b><small>@@VERSION@@ · Offline guide</small></header>
+<h1>@@TITLE@@</h1><p class="lead">@@LEAD@@</p>
+<main><nav aria-label="Choose a method"><label class="eyebrow" for="pick">01 &nbsp; Choose one</label><select id="pick"></select><div id="nav"></div></nav>
+<section id="reader"><div id="kicker" class="eyebrow"></div><h2 id="question"></h2>
+<blockquote><div class="eyebrow">Fictional example</div><span id="example"></span></blockquote>
+<p class="muted" id="input"></p>
+<div class="mode" role="group" aria-label="How to try it"><button id="once">Try once</button><button id="repeat">Plan a routine</button></div>
+<p class="muted" id="help"></p><div id="fields"></div>
+<label for="prompt">Your draft</label><textarea spellcheck="false" id="prompt" readonly></textarea>
+<button id="copy">Copy draft</button><span id="status" role="status"></span>
+</section></main>
+<footer>This page works locally. Nothing is sent, installed or scheduled here. Review the draft before pasting it into a service you trust. Keep sensitive details out. A scheduled run may use your plan’s allowance. Use your scheduler to change, pause or delete it.</footer>
+<noscript>Open the routine files included with the collection to try the methods without JavaScript.</noscript>
+<script>
+'use strict';
+const items=@@ITEMS@@;
+const $=id=>document.getElementById(id);
+const settings={
+ 'approved scope':['Permitted material','this conversation only'],
+ 'off-limits topics':['Leave out','private names, identifying details and sensitive topics'],
+ 'time available':['Time available','five minutes'],
+ 'online or city':['Where','online'],
+ 'a next step from an interest or a surprise outside it':['Direction','a topic outside my usual interests'],
+ 'optional interest or broad public starting point':['Starting point','public museum collections'],
+ 'project':['Public project URL or approved source',''],
+ 'city':['City',''],
+ 'brief':['Desired work and constraints',''],
+ 'region and permitted public sources':['Region and sources',''],
+ 'optional watchlist':['Public teams to watch','no existing watchlist'],
+ 'approved public sources':['Public sources','employer career pages and public job boards'],
+ 'approved previous results for the comparison stage':['Earlier results allowed for comparison','only dated results I supply after the first pass']
+};
+let active=0,recurring=false,refs={},navButtons=[];
+function mark(button,value){button.setAttribute('aria-pressed',String(value))}
+function params(text){return Array.from(new Set(Array.from(text.matchAll(/\[([^\]\n]+)\]/g),m=>m[1])))}
+function show(index,again=false){
+ active=index;const item=items[active];recurring=!!(again&&item.repeat);
+ $('pick').value=String(index);navButtons.forEach((b,i)=>mark(b,i===index));
+ $('kicker').textContent='02   /   '+item.title;
+ $('question').textContent=item.question;$('example').textContent=item.answer;
+ $('input').textContent='Example request — '+item.example;
+ $('repeat').hidden=!item.repeat;mark($('repeat'),recurring);mark($('once'),!recurring);
+ $('help').textContent=recurring?'Set only the scope you want. The draft asks for a preview before any scheduling. If your tool cannot honor that scope, stay with one run.':'Copy this into a chat. Change the example or use it as written. No installation required.';
+ const draftTemplate=recurring?item.repeat:item.once;
+ refs={};$('fields').replaceChildren();
+ const keys=params(draftTemplate);
+ if(recurring)for(const k of ['frequency','time zone','limit'])if(!keys.includes(k))keys.push(k);
+ keys.forEach((key,i)=>{
+  let config=settings[key];
+  if(key==='frequency') config=['When',item.when];
+  if(key==='time zone') config=['Time zone',Intl.DateTimeFormat().resolvedOptions().timeZone||''];
+  if(key==='limit') config=['Stop after this many runs','2'];
+  if(!config) throw Error('Unknown field '+key);
+  const cell=document.createElement('div'), label=document.createElement('label'),input=document.createElement('input');
+  if(!['time zone','limit','frequency','time available','online or city'].includes(key))cell.className='wide';
+  input.id='field-'+i;input.autocomplete='off';input.spellcheck=false;label.htmlFor=input.id;label.textContent=config[0];
+  if(key==='limit'){input.type='number';input.min='1';input.max='52';input.step='1'}
+  else input.maxLength=230;
+  input.placeholder=key==='brief'?'e.g. Own roadmap decisions, UK remote':key==='city'?'e.g. Glasgow':'Required';
+  input.value=config[1];input.addEventListener('input',render);refs[key]=input;
+  cell.append(label,input);$('fields').append(cell);
+ });render();
+}
+function render(){
+ const m=items[active],values={};let missing=false;
+ for(const k of Object.keys(refs)){values[k]=refs[k].value.trim();if(!values[k]||!refs[k].checkValidity()||/[\[\]]/.test(values[k]))missing=true}
+ const substitute=s=>s.replace(/\[([^\]\n]+)\]/g,(_,key)=>values[key]||'['+key+']');
+ const prefix=recurring?'Prepare one proposed task called “'+m.title+'”. Requested schedule: '+values.frequency+', '+values['time zone']+'. Stop after '+values.limit+' run(s). Use this private conversation for delivery. First show me the exact source scope, schedule, end rule and delivery location. Do not activate anything until I explicitly confirm them. If these controls or the chosen source are unavailable, explain the limit and stop. Do not add other tasks.\n\nInstructions for each future run:\n\n':'';
+ $('prompt').value=prefix+substitute(recurring?m.repeat:m.once);
+ $('prompt').rows=recurring?9:5;$('copy').disabled=missing;
+ $('status').textContent=missing?'Complete the fields and remove square brackets.':'';
+}
+items.forEach((item,i)=>{
+ const option=document.createElement('option');option.value=String(i);option.textContent=item.title;$('pick').append(option);
+ const button=document.createElement('button'),number=document.createElement('span');
+ number.textContent=String(i+1).padStart(2,'0');button.append(number,item.title);
+ button.addEventListener('click',()=>show(i));$('nav').append(button);navButtons.push(button);
+});
+$('pick').addEventListener('change',e=>show(Number(e.target.value)));
+$('once').addEventListener('click',()=>show(active,false));
+$('repeat').addEventListener('click',()=>show(active,true));
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='Copied. Review it in your chat.'}
+ catch{ $('prompt').focus();$('prompt').select();$('status').textContent='Text selected. Use your device’s Copy command.'}
+});
+show(0);
+</script></body></html>

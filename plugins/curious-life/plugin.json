@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "curious-life",
+  "version": "0.1.0",
+  "description": "Find a detail worth keeping from today, look back over the week, practice English or follow an interest.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Curious Life",
+        "shortDescription": "Reflect, practise and discover from everyday conversations."
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "evening-letter",
+    "title": "Evening Letter",
+    "question": "What part of today is worth keeping?",
+    "ask": "Tonight I want one detail from this chat, without a to-do list.",
+    "example": "I did not read a page today. While it rained, I watched someone mend one at the library for fifteen minutes. I stayed after the rain stopped. Write me a short evening letter.",
+    "answer": "You said you never read a page today. There was one you watched for a quarter of an hour, though. The part I would keep is that the rain stopped, and you stayed.",
+    "routine": true
+  },
+  {
+    "id": "long-view",
+    "title": "Long View",
+    "question": "Has something changed since last week?",
+    "ask": "Help me see one change across these dated notes.",
+    "example": "On Monday I missed drawing. Wednesday I thought about a class. Friday I sketched at the station. Saturday I declined the class because of my shift. Write a Sunday note.",
+    "answer": "On Friday you drew while you waited. On Saturday you turned down a time slot. Those two facts can coexist. We still don’t know whether a regular class would suit you.",
+    "routine": true
+  },
+  {
+    "id": "personal-english",
+    "title": "English from Yesterday",
+    "question": "What would I say about yesterday in English?",
+    "ask": "Choose one ordinary moment from yesterday for English practice.",
+    "example": "I walked into a library to get out of the rain, then stayed to watch a repair. Give me one English expression I can reuse.",
+    "answer": "I ducked into the library to get out of the rain. I ended up staying to watch someone mend a page. Try “ended up” for an unexpected outcome, as in “We ended up walking home.”",
+    "routine": true
+  },
+  {
+    "id": "open-door",
+    "title": "Open Door",
+    "question": "What could I discover in five minutes?",
+    "ask": "Show me a surprising way into a field I don’t know.",
+    "example": "I have five minutes. Is there a demonstration of repairing a tear through printed words?",
+    "answer": "A useful answer names the particular repair, points to a real library’s demonstration and separates what the catalog states from anything actually watched.",
+    "routine": true
+  },
+  {
+    "id": "weekend-discovery",
+    "title": "Weekend Discovery",
+    "question": "What is worth leaving home for?",
+    "ask": "Find a quiet option and one worth going across town for.",
+    "example": "Find something free in my city this upcoming weekend. I have no car.",
+    "answer": "First ask for the city. Once it is supplied, verify dates and access before naming any place.",
+    "routine": true
+  },
+  {
+    "id": "technical-depth",
+    "title": "Technical Depth",
+    "question": "What did I actually build?",
+    "ask": "Which part of the system did this demo actually test?",
+    "example": "The demo uses saved replies. It still worked when the service went offline. What did it prove?",
+    "answer": "The interface displayed a saved example. A live request might still time out. Which check actually calls the service and exercises the timeout path?",
+    "routine": true
+  },
+  {
+    "id": "english-lens",
+    "title": "English Lens",
+    "question": "How would I say this to a friend?",
+    "ask": "Help me express the idea we just discussed in two natural English sentences.",
+    "example": "I had planned to leave after five minutes but stayed for an hour. How would I tell a friend?",
+    "answer": "I meant to stay for five minutes. I ended up staying for an hour.",
+    "routine": false
+  },
+  {
+    "id": "conversation-discovery",
+    "title": "Conversation Discovery",
+    "question": "Who else has explored this idea?",
+    "ask": "Has someone investigated how labels affect what visitors notice in a museum? Show me one original and what it adds.",
+    "example": "Has someone investigated how labels affect what visitors notice in a museum? Show me one original and what it adds.",
+    "answer": "A useful reply opens a primary account, locates the relevant passage and distinguishes the author’s findings from your question.",
+    "routine": false
+  }
+]
